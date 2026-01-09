@@ -1,3 +1,6 @@
+import sys
+
+
 def classify_guest(total_bill):
     if total_bill >= 20000:
         return "Premium Guest"
@@ -25,11 +28,14 @@ def calculate_bill(guest_name, booking_id, room_type, days, charge_per_day):
 
 
 if __name__ == "__main__":
-    guest_name = input("Enter guest name: ")
-    booking_id = input("Enter booking ID: ")
-    room_type = input("Enter room type: ")
-    days = int(input("Enter number of days stayed: "))
-    charge_per_day = float(input("Enter room charge per day (₹): "))
+    # Read arguments
+    # argv[0] = filename
+    # argv[1] onwards = user inputs
+    guest_name = sys.argv[1]
+    booking_id = sys.argv[2]
+    room_type = sys.argv[3]
+    days = int(sys.argv[4])
+    charge_per_day = float(sys.argv[5])
 
     result = calculate_bill(
         guest_name, booking_id, room_type, days, charge_per_day
